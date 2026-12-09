@@ -9,7 +9,7 @@
     <meta property="og:title" content="Contact | JJSPCBuilds">
     <meta property="og:image" content="assets/brand/jj-builds-logo.png?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="home.css?v=6">
+    <link rel="stylesheet" href="home.css?v=7">
 </head>
 <body>
     <div class="announce">Free local pickup in San Antonio &nbsp;·&nbsp; $99 insured shipping to the lower 48 &nbsp;·&nbsp; <a href="shop.html#shipping">Details</a></div>
@@ -55,7 +55,7 @@
                         <span class="fs-error" data-fs-error="contact"></span>
                     </div>
                     <div class="form-group">
-                        <label for="topic">What's it about?</label>
+                        <label for="topic">What's it about? <span class="muted">(optional)</span></label>
                         <select id="topic" name="topic" data-fs-field>
                             <option value="">Select one...</option>
                             <option value="buy">Buying a PC</option>
@@ -72,6 +72,7 @@
                     </div>
                     <span class="fs-error" data-fs-error style="text-align:center;margin-bottom:0.5rem;"></span>
                     <button type="submit" class="btn btn-primary btn-block" data-fs-submit-btn>Send Message</button>
+                    <p class="reply-note">I reply within 24 hours, usually the same day.</p>
                 </form>
                 <div class="success-box" id="contactSuccess" data-fs-success>
                     <h3>Message sent!</h3>
@@ -96,6 +97,12 @@
         </div>
     </section>
 
+    <!-- Text me button: shows on phones only. The number is the same one in the Contact links. -->
+    <a class="text-me" href="sms:+19569461849" aria-label="Text JJ at (956) 946-1849">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Text me
+    </a>
+
     <footer>
         <div class="wrap">
             <img class="brand-logo" src="assets/brand/jj-builds-logo.png?v=3" alt="JJ Builds">
@@ -113,8 +120,8 @@
     </footer>
 
     <div hidden id="snipcart"></div>
-    <script src="site.js?v=6"></script>
-    <script src="snipcart.js?v=6"></script>
+    <script src="site.js?v=7"></script>
+    <script src="snipcart.js?v=7"></script>
     <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>

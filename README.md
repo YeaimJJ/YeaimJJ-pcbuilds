@@ -72,3 +72,11 @@ When you have a finished PC to sell, paste this into `shop.html`, where the comm
 ## Shipping in Snipcart
 
 The site advertises free local pickup in San Antonio and $99 flat insured shipping to the lower 48. For cart orders, both must also exist in the Snipcart dashboard under Store configurations → Shipping → Custom shipping methods, or checkout will not show them. Snipcart needs a business address saved before shipping can be turned on.
+
+## Analytics
+
+`site.js` loads Cloudflare Web Analytics (free, no cookies) when `CF_ANALYTICS_TOKEN` at the top of the file has a value. Get the token from Cloudflare: Web Analytics, add jjspcbuilds.com, and copy the `token` value from the JS snippet. Form submissions are counted in the Formspree dashboard.
+
+## Text me button
+
+Every page has a "Text me" button (`.text-me`) that shows on phones only and opens a text to (956) 946-1849. If the number changes, update it there and in the Contact links.

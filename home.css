@@ -234,6 +234,29 @@ form:has(+ [data-fs-success][data-fs-active]) { display: none; }
 /* Formspree gives the success box a light green background, so use dark text on it */
 .success-box[data-fs-active] p { color: inherit; }
 
+/* Reply-time note under form buttons */
+.reply-note { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 0.8rem; }
+
+/* Story + Instagram section (dark card, like the featured build) */
+.story { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; background: var(--ink); color: #f5f5f7; border-radius: var(--radius); padding: 3rem; }
+.story p { color: #d2d2d7; font-size: 1.1rem; margin-top: 1rem; max-width: 520px; }
+.story-kicker { color: #6cb4ff; }
+.story-stats { display: grid; gap: 1rem; }
+.story-stats > div { border-top: 1px solid #3a3a3c; padding-top: 1rem; }
+.story-num { font-size: 3rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
+.story-stats p { margin-top: 0.2rem; font-size: 0.95rem; color: #a1a1a6; }
+.btn-light { background: #ffffff; color: var(--ink); }
+.btn-light:hover { background: #e5e5ea; }
+
+/* "Text me" button: phones only, pinned to the bottom corner */
+.text-me {
+    display: none; position: fixed; right: 16px; bottom: 16px; z-index: 90;
+    align-items: center; gap: 0.5rem; min-height: 52px; padding: 0 1.3rem; border-radius: 999px;
+    background: var(--accent); color: #ffffff; font-weight: 600; font-size: 1rem; text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+.text-me:hover { background: var(--accent-dark); }
+
 /* Responsive */
 @media (max-width: 900px) {
     .hero-grid, .split, .custom-split, .notify { grid-template-columns: 1fr; }
@@ -250,6 +273,10 @@ form:has(+ [data-fs-success][data-fs-active]) { display: none; }
     .nav-links li { width: 100%; }
     .nav-links a { display: block; padding: 0.8rem 0; font-size: 1.05rem; }
     .cart-link { margin-top: 0.5rem; }
+    .story { grid-template-columns: 1fr; gap: 2rem; padding: 2.2rem; }
+    .story-stats { grid-template-columns: 1fr 1fr; }
+    .text-me { display: inline-flex; }
+    footer { padding-bottom: 6rem; }
 }
 @media (max-width: 560px) {
     .section { padding: 3.5rem 0; }

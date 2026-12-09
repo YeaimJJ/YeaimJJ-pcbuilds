@@ -1,4 +1,16 @@
-// JJSPCBuilds shared scripts for every page: build links, budget slider, forms, nav.
+// JJSPCBuilds shared scripts for every page: analytics, build links, budget slider, forms, nav.
+
+// ---- Visitor analytics (Cloudflare Web Analytics, free, no cookies) ----
+// Paste the token from Cloudflare (Web Analytics > your site > JS snippet, the "token" value).
+// Left empty, nothing loads and nothing is tracked.
+const CF_ANALYTICS_TOKEN = '';
+if (CF_ANALYTICS_TOKEN) {
+    const beacon = document.createElement('script');
+    beacon.defer = true;
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_ANALYTICS_TOKEN }));
+    document.head.appendChild(beacon);
+}
 
 const params = new URLSearchParams(window.location.search);
 
