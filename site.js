@@ -51,10 +51,20 @@ if (topic && params.get('topic') && [...topic.options].some(o => o.value === par
     topic.value = params.get('topic');
 }
 
-// ---- Hide the cart button when nothing on the page can be added to a cart ----
-if (!document.querySelector('.snipcart-add-item')) {
-    document.querySelectorAll('.cart-item').forEach(item => { item.hidden = true; });
+// ---- Cart button: show it on pages that sell something, or once the cart has an item ----
+const pageSellsSomething = !!document.querySelector('.snipcart-add-item');
+function setCartVisible(visible) {
+    document.querySelectorAll('.cart-item').forEach(item => { item.hidden = !visible; });
 }
+setCartVisible(pageSellsSomething);
+document.addEventListener('snipcart.ready', () => {
+    const update = () => {
+        const count = window.Snipcart.store.getState().cart.items.count;
+        setCartVisible(pageSellsSomething || count > 0);
+    };
+    update();
+    window.Snipcart.store.subscribe(update);
+});
 
 // ---- Formspree (@formspree/ajax loaded from CDN on each page) ----
 window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };

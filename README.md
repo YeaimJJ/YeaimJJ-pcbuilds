@@ -11,6 +11,7 @@ The site has four pages. They all share `home.css`, `site.js`, and the same nav,
 | Home | `index.html` | Hero, the three paths (buy, custom, sell), gallery, sell-your-PC form, repairs, stats |
 | Shop | `shop.html` | The three budget builds, the "notify me" signup, shipping, pickup, and warranty |
 | Custom PC | `custom.html` | How it works, the custom build request form, FAQ |
+| For Sale | `forsale.html` | Finished PCs to buy online, how buying works, and a notify form when nothing is listed |
 | Contact | `contact.html` | Message form and direct contact links |
 
 Things to keep the same everywhere:
@@ -22,42 +23,47 @@ Things to keep the same everywhere:
 
 Old links (`Builds.html`, `Pricing.html`, `Services.html`) redirect to the new pages, and `404.html` sends any other dead link to the homepage. All forms go to Formspree.
 
-## Adding an in-stock PC
+## Listing a PC for sale
 
-When you have a finished PC to sell, paste this into `shop.html`, where the comment says "In-stock PCs go here". Fill in the name, price, and specs. Give each PC its own `data-item-id`, and keep `data-item-price` the same as the price shown. Copy the `<article>` for each extra PC and delete it when it sells. `data-item-max-quantity="1"` stops two people from buying the same PC. The Cart button in the nav shows up by itself when the page has an "Add to cart" button.
+Finished PCs go on `forsale.html`, where buyers pay online through Snipcart and pick free local pickup or $99 shipping at checkout. When the page has no listings it shows a "Nothing for sale right now" message with a notify form; that message hides itself as soon as a listing is added.
+
+To list a PC, paste this inside `<div class="listing-grid">` in `forsale.html`. Delete the whole `<article>` when the PC sells.
+
+Rules, because Snipcart checks every order against this page:
+- Write the listing straight into the HTML. Snipcart reads the plain page, so a listing added by a script fails at checkout.
+- `data-item-id` must be unique for each PC, and never reused.
+- `data-item-price` must match the price shown, with no `$` or commas.
+- `data-item-url` stays `/forsale.html`, and the listing must stay on that page until the order is done.
+- `data-item-max-quantity="1"` keeps anyone from adding two. To stop two people buying the same PC at once, also set its stock to 1 in Snipcart (Products, after the first order, or Inventory).
+- Use a real photo of that PC: upload it to `assets/forsale/` and use the full https URL in `data-item-image`.
 
 ```html
-            <div class="section-head" id="in-stock">
-                <div class="kicker">In stock</div>
-                <h2>Ready-to-go PCs</h2>
-                <p>Built, tested, and ready for pickup or shipping. When one sells, it's gone.</p>
-            </div>
-            <div class="product-grid">
-                <article class="product" id="instock-CHANGE-ME">
-                    <div class="product-body">
-                        <div class="product-label">In stock</div>
-                        <h3>CPU NAME + GPU NAME</h3>
-                        <div class="price">$000</div>
-                        <ul class="specs">
-                            <li><span>CPU</span>...</li>
-                            <li><span>GPU</span>...</li>
-                            <li><span>RAM</span>...</li>
-                            <li><span>Storage</span>...</li>
-                            <li><span>PSU</span>...</li>
-                            <li><span>Case</span>...</li>
-                            <li><span>OS</span>...</li>
-                        </ul>
-                        <button class="btn btn-primary btn-block snipcart-add-item"
-                            data-item-id="instock-CHANGE-ME"
-                            data-item-price="000"
-                            data-item-url="/"
-                            data-item-description="In-stock gaming PC with ..."
-                            data-item-image="assets/images/pc-build-placeholder.svg"
-                            data-item-name="CPU NAME + GPU NAME"
-                            data-item-max-quantity="1">Add to cart</button>
-                    </div>
-                </article>
-            </div>
+<article class="listing" id="pc-CHANGE-ME">
+    <div class="listing-photo"><img src="assets/forsale/CHANGE-ME.jpg" alt="CPU NAME and GPU NAME gaming PC" loading="lazy"></div>
+    <div class="listing-body">
+        <span class="listing-status">Ready now</span>
+        <h3>CPU NAME + GPU NAME</h3>
+        <div class="price">$000</div>
+        <p class="condition">Tested and stress tested. Used and new parts, Windows 11 installed.</p>
+        <ul class="specs">
+            <li><span>CPU</span>...</li>
+            <li><span>GPU</span>...</li>
+            <li><span>RAM</span>...</li>
+            <li><span>Storage</span>...</li>
+            <li><span>PSU</span>...</li>
+            <li><span>Case</span>...</li>
+        </ul>
+        <button class="btn btn-primary btn-block snipcart-add-item"
+            data-item-id="pc-CHANGE-ME"
+            data-item-price="000"
+            data-item-url="/forsale.html"
+            data-item-name="CPU NAME + GPU NAME Gaming PC"
+            data-item-description="Tested gaming PC: CPU, GPU, RAM, storage."
+            data-item-image="https://jjspcbuilds.com/assets/forsale/CHANGE-ME.jpg"
+            data-item-max-quantity="1">Buy now</button>
+        <p class="ship-note">Free pickup in San Antonio or $99 insured shipping</p>
+    </div>
+</article>
 ```
 
 ## Enable Snipcart checkout
