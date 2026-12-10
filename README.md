@@ -21,7 +21,7 @@ Things to keep the same everywhere:
 - **Nav, announcement bar, and footer** are copied into each page. If you change one, change all five. The only difference between pages is which nav link is marked active.
 - **Build names and prices** are on the product cards in `index.html` and `shop.html`, and in the `builds` list in `site.js`. Keep all three the same. The shop buttons link to `custom.html?build=starter` (or `sweet-spot`, `1440p`), which fills in the form.
 - **Shipping price and warranty** show up in the announcement bar (every page), the hero badges (`index.html`), the shipping section (`shop.html`), and the FAQ (`custom.html`).
-- **Cache:** the pages load `home.css?v=12` and `site.js?v=12`. Bump that number on every page when you change the CSS or JS, so visitors get the new version right away.
+- **Cache:** the pages load `home.css?v=13` and `site.js?v=13`. Bump that number on every page when you change the CSS or JS, so visitors get the new version right away.
 
 Old links (`forsale.html`, `Builds.html`, `Pricing.html`, `Services.html`) redirect to the new pages, and `404.html` sends any other dead link to the homepage. All forms go to Formspree.
 
