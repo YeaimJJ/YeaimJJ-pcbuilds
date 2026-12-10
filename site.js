@@ -1,4 +1,5 @@
 // JJSPCBuilds shared scripts for every page: analytics, build links, budget slider, forms, nav.
+// Buying is done through Stripe Payment Links (plain links on forsale.html), so there is no cart script.
 
 // ---- Visitor analytics (Cloudflare Web Analytics, free, no cookies) ----
 // Paste the token from Cloudflare (Web Analytics > your site > JS snippet, the "token" value).
@@ -50,21 +51,6 @@ const topic = document.getElementById('topic');
 if (topic && params.get('topic') && [...topic.options].some(o => o.value === params.get('topic'))) {
     topic.value = params.get('topic');
 }
-
-// ---- Cart button: show it on pages that sell something, or once the cart has an item ----
-const pageSellsSomething = !!document.querySelector('.snipcart-add-item');
-function setCartVisible(visible) {
-    document.querySelectorAll('.cart-item').forEach(item => { item.hidden = !visible; });
-}
-setCartVisible(pageSellsSomething);
-document.addEventListener('snipcart.ready', () => {
-    const update = () => {
-        const count = window.Snipcart.store.getState().cart.items.count;
-        setCartVisible(pageSellsSomething || count > 0);
-    };
-    update();
-    window.Snipcart.store.subscribe(update);
-});
 
 // ---- Formspree (@formspree/ajax loaded from CDN on each page) ----
 window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
