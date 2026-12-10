@@ -29,7 +29,7 @@ if (budget) budget.addEventListener('input', showBudget);
 // ---- Shop buttons link to custom.html?build=KEY and fill in the form ----
 // Keep these names and prices the same as the cards in shop.html.
 const builds = {
-    'starter': { name: 'Starter Build ($500 to $700)', budget: 600 },
+    'starter': { name: 'Starter Build ($600 to $700)', budget: 650 },
     'sweet-spot': { name: 'Sweet Spot Build ($700 to $950)', budget: 850 },
     '1440p': { name: '1440p Build ($950 to $1,300)', budget: 1100 }
 };

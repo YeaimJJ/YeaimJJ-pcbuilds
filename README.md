@@ -4,28 +4,31 @@ Static site for JJSPCBuilds (jjspcbuilds.com). It works on any static host. Ther
 
 ## Pages
 
-The site has five pages. They all share `home.css`, `site.js`, and the same nav, announcement bar, and footer.
+The site has six pages, laid out like a simple store. They all share `home.css`, `site.js`, and the same announcement bar, header, and footer.
 
 | Page | File | What's on it |
 |---|---|---|
-| Home | `index.html` | Hero, the three paths (buy, custom, sell), gallery, sell-your-PC form, repairs, stats |
-| Shop | `shop.html` | The three budget builds, the "notify me" signup, shipping, pickup, and warranty |
+| Home | `index.html` | Short hero with Shop PCs and Contact Me buttons, trust badges, the three builds as product cards, and the customer video review |
+| Shop | `shop.html` | Drops (finished PCs with Stripe Buy now links, or a notify form when empty), Why not just buy the parts?, Build to order (the three tiers), Recently sold, and How buying works (shipping and warranty, `#shipping`) |
 | Custom PC | `custom.html` | How it works, the custom build request form, FAQ |
-| For Sale | `forsale.html` | Finished PCs with Stripe "Buy now" links, how buying works, and a notify form when nothing is listed |
-| Contact | `contact.html` | Message form and direct contact links |
+| Sell &amp; Repair | `sell-repair.html` | The sell-your-PC form (`#sell`) and the repair price list (`#repairs`) |
+| Warranty &amp; Returns | `warranty.html` | What the 14-day warranty covers and doesn't, and how a return works. Linked from the footer, Shop, and the Custom PC FAQ |
+| Contact | `contact.html` | Message form, direct contact links, and the About JJ story with stats |
+
+The header has three links (Shop, Custom PC, Sell &amp; Repair) and a blue Contact button.
 
 Things to keep the same everywhere:
 
-- **Nav, announcement bar, and footer** are copied into each page. If you change one, change all five. The only difference between pages is which nav link has `class="active"`.
-- **Build names and prices** are on the cards in `shop.html` and in the `builds` list at the top of `site.js`. Keep both the same. The shop buttons link to `custom.html?build=starter` (or `sweet-spot`, `1440p`), which fills in the form.
-- **Shipping price and warranty** show up in the announcement bar (every page), the hero badges (`index.html`), the shipping section (`shop.html`), and the FAQ (`custom.html`).
-- **Cache:** the pages load `home.css?v=10` and `site.js?v=10`. Bump that number on every page when you change the CSS or JS, so visitors get the new version right away.
+- **Nav, announcement bar, and footer** are copied into each page. If you change one, change all six. The only difference between pages is which nav link is marked active.
+- **Build names and prices** are on the product cards in `index.html` and `shop.html`, and in the `builds` list in `site.js`. Keep all three the same. The shop buttons link to `custom.html?build=starter` (or `sweet-spot`, `1440p`), which fills in the form.
+- **Shipping price and warranty** show up on `warranty.html`, in the announcement bar (every page), the hero badges (`index.html`), the shipping section (`shop.html`), and the FAQ (`custom.html`).
+- **Cache:** the pages load `home.css?v=14` and `site.js?v=14`. Bump that number on every page when you change the CSS or JS, so visitors get the new version right away.
 
-Old links (`Builds.html`, `Pricing.html`, `Services.html`) redirect to the new pages, and `404.html` sends any other dead link to the homepage. All forms go to Formspree.
+Old links (`forsale.html`, `Builds.html`, `Pricing.html`, `Services.html`) redirect to the new pages, and `404.html` sends any other dead link to the homepage. All forms go to Formspree.
 
 ## Listing a PC for sale
 
-Finished PCs go on `forsale.html`. Each PC's "Buy now" button is a Stripe Payment Link: the buyer taps it, pays on Stripe's checkout, and picks free local pickup or $99 insured shipping. There is no cart and no monthly fee; Stripe takes its normal card fee on each sale. When the page has no listings it shows a "Nothing for sale right now" message with a notify form, which hides itself as soon as a listing is added.
+Finished PCs go in the "Drops" section of `shop.html`. Each PC's "Buy now" button is a Stripe Payment Link: the buyer taps it, pays on Stripe's checkout, and picks free local pickup or $99 insured shipping. There is no cart and no monthly fee; Stripe takes its normal card fee on each sale. When the page has no listings it shows a "Nothing for sale right now" message with a notify form, which hides itself as soon as a listing is added.
 
 ### 1. Make the Stripe Payment Link (one per PC)
 
@@ -41,7 +44,7 @@ Copy the link (it starts with `https://buy.stripe.com/`).
 
 ### 2. Add the listing
 
-Paste this inside `<div class="listing-grid">` in `forsale.html`, with the PC's details, a real photo in `assets/forsale/`, and the Payment Link in the button. Delete the whole `<article>` when the PC sells.
+Paste this inside the first `<div class="listing-grid">` (under "Drops") in `shop.html`, with the PC's details, a real photo in `assets/forsale/`, and the Payment Link in the button. Delete the whole `<article>` when the PC sells.
 
 ```html
 <article class="listing" id="pc-CHANGE-ME">
@@ -77,5 +80,5 @@ Every page has a "Text me" button (`.text-me`) that shows on phones only and ope
 
 ## Recently sold and reviews
 
-- `forsale.html#recently-sold` shows past sales as proof, with photos in `assets/sold/`. When a listed PC sells, move its card here: change the status chip to `<span class="listing-status sold">Sold</span>`, swap the price for `<p class="sold-price">Sold for $___</p>`, and remove the Buy now button. Keep 4 to 8 cards, newest first.
+- `shop.html#recently-sold` shows past sales as proof, with photos in `assets/sold/`. When a listed PC sells, move its card here: change the status chip to `<span class="listing-status sold">Sold</span>`, swap the price for `<p class="sold-price">Sold for $___</p>`, and remove the Buy now button. Keep 4 to 8 cards, newest first.
 - The homepage `#reviews` section plays a customer's Instagram story video from `assets/reviews/`. Videos are H.264 MP4 with no sound, about 540 px wide, so they load fast on phones.

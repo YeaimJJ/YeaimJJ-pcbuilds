@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your PC or Get It Repaired | JJSPCBuilds</title>
+    <meta name="description" content="Sell your used or broken gaming PC or parts to JJSPCBuilds in San Antonio, TX, or get part swaps, case swaps, and diagnostics.">
+    <link rel="icon" href="assets/brand/jj-builds-logo.png?v=3">
+    <meta property="og:title" content="Sell Your PC or Get It Repaired | JJSPCBuilds">
+    <meta property="og:image" content="assets/brand/jj-builds-logo.png?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css?v=14">
+</head>
+<body>
+    <div class="announce">Free local pickup in San Antonio &nbsp;·&nbsp; $99 insured shipping to the lower 48 &nbsp;·&nbsp; <a href="shop.html#shipping">Details</a></div>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="index.html" aria-label="JJSPCBuilds home"><img class="brand-logo" src="assets/brand/jj-builds-logo.png?v=3" alt="JJ Builds"></a>
+            <nav aria-label="Main">
+                <ul class="nav-links">
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="custom.html">Custom PC</a></li>
+                    <li><a href="sell-repair.html" class="active" aria-current="page">Sell &amp; Repair</a></li>
+                    <li><a class="nav-cta" href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="wrap">
+            <div class="kicker">Sell &amp; Repair</div>
+            <h1>Sell me your PC, or get it fixed.</h1>
+            <p class="lead">I buy used and broken PCs and parts, and I do part swaps, case swaps, and diagnostics.</p>
+        </div>
+    </section>
+
+    <!-- Sell your PC -->
+    <section class="section" id="sell">
+        <div class="wrap split">
+            <div>
+                <div class="kicker">Sell your PC</div>
+                <h2>Sell me your PC or parts</h2>
+                <p class="muted" style="margin:0.8rem 0 1.2rem;">I buy used and broken gaming PCs, graphics cards, and other parts. Fill out the form and I'll give you an honest offer within 24 hours.</p>
+                <div class="card">
+                    <ul style="margin-top:0;">
+                        <li>Fast response, usually same day</li>
+                        <li>Fair market value offers</li>
+                        <li>Local pickup in San Antonio</li>
+                        <li>Full PCs, single parts, working or not</li>
+                    </ul>
+                </div>
+            </div>
+            <div id="tradein-form">
+                <form class="form-card" action="https://formspree.io/f/maqldgaw" method="POST" id="tradeinForm" novalidate>
+                    <input type="hidden" name="_subject" value="Trade-In Inquiry — JJ's PC Builds">
+                    <div class="form-group">
+                        <label for="ti-name">Your Name *</label>
+                        <input type="text" id="ti-name" name="name" required placeholder="John Doe" data-fs-field>
+                        <span class="fs-error" data-fs-error="name"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="ti-contact">Contact (phone or email) *</label>
+                        <input type="text" id="ti-contact" name="contact" required placeholder="(210) 555-1234" data-fs-field>
+                        <span class="fs-error" data-fs-error="contact"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="ti-desc">Describe What You're Selling *</label>
+                        <textarea id="ti-desc" name="description" required placeholder="e.g. Ryzen 5 3600, RTX 3060, 16GB RAM, 500GB SSD, working condition, no issues" data-fs-field></textarea>
+                        <span class="fs-error" data-fs-error="description"></span>
+                    </div>
+                    <span class="fs-error" data-fs-error style="text-align:center;margin-bottom:0.5rem;"></span>
+                    <button type="submit" class="btn btn-primary btn-block" data-fs-submit-btn>Submit for Offer</button>
+                    <p class="reply-note">I reply within 24 hours, usually the same day.</p>
+                </form>
+                <div class="success-box" id="tradeinSuccess" data-fs-success>
+                    <h3>Got it!</h3>
+                    <p>I'll check it out and get back to you within 24 hours with an offer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Repairs -->
+    <section class="section section-alt" id="repairs">
+        <div class="wrap">
+            <div class="section-head center">
+                <div class="kicker">Repairs</div>
+                <h2>Basic repairs and upgrades</h2>
+                <p>I mainly do part swaps and case swaps. Need something else? Ask and I'll tell you if I can do it.</p>
+            </div>
+            <div class="price-list">
+                <div class="price-row"><div><strong>Component Swap</strong><p>Graphics card, RAM, storage, power supply, cooler, and other part swaps. Price is for labor. The part is extra if you need one.</p></div><div class="amt">From $50</div></div>
+                <div class="price-row"><div><strong>Case Swap</strong><p>Your whole build moved into a new case with clean cable management.</p></div><div class="amt">Ask for a quote</div></div>
+                <div class="price-row"><div><strong>Diagnostic</strong><p>Not sure what's wrong? I'll check it out and give you a quote before any repair.</p></div><div class="amt">$50</div></div>
+                <div class="price-row free"><div><strong>Something else?</strong><p>Send me what you need and I'll see what I can do.</p></div><div class="amt">Free quote</div></div>
+            </div>
+            <p class="note" style="text-align:center;"><a class="btn btn-ghost" href="contact.html?topic=repair">Message me about a repair</a></p>
+            <p class="note" style="text-align:center;margin-top:0.8rem;">Quotes are always given before any repair work. Repair labor comes with a 14-day warranty.</p>
+        </div>
+    </section>
+
+    <!-- Text me button: shows on phones only. The number is the same one in the Contact links. -->
+    <a class="text-me" href="sms:+19569461849" aria-label="Text JJ at (956) 946-1849">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Text me
+    </a>
+
+    <footer>
+        <div class="wrap">
+            <img class="brand-logo" src="assets/brand/jj-builds-logo.png?v=3" alt="JJ Builds">
+            <nav aria-label="Footer">
+                <a href="shop.html">Shop</a>
+                <a href="custom.html">Custom PC</a>
+                <a href="sell-repair.html#sell">Sell Your PC</a>
+                <a href="sell-repair.html#repairs">Repairs</a>
+                <a href="shop.html#shipping">Shipping</a>
+                <a href="warranty.html">Warranty &amp; Returns</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <p>Custom PCs built with passion • San Antonio, TX • Est. 2024</p>
+        </div>
+    </footer>
+    <script src="site.js?v=14"></script>
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
+</html>
