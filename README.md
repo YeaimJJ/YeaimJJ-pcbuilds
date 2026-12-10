@@ -19,7 +19,7 @@ Things to keep the same everywhere:
 - **Nav, announcement bar, and footer** are copied into each page. If you change one, change all five. The only difference between pages is which nav link has `class="active"`.
 - **Build names and prices** are on the cards in `shop.html` and in the `builds` list at the top of `site.js`. Keep both the same. The shop buttons link to `custom.html?build=starter` (or `sweet-spot`, `1440p`), which fills in the form.
 - **Shipping price and warranty** show up in the announcement bar (every page), the hero badges (`index.html`), the shipping section (`shop.html`), and the FAQ (`custom.html`).
-- **Cache:** the pages load `home.css?v=9` and `site.js?v=9`. Bump that number on every page when you change the CSS or JS, so visitors get the new version right away.
+- **Cache:** the pages load `home.css?v=10` and `site.js?v=10`. Bump that number on every page when you change the CSS or JS, so visitors get the new version right away.
 
 Old links (`Builds.html`, `Pricing.html`, `Services.html`) redirect to the new pages, and `404.html` sends any other dead link to the homepage. All forms go to Formspree.
 
@@ -74,3 +74,8 @@ The price on the page and the price in Stripe must match, since the buyer sees b
 ## Text me button
 
 Every page has a "Text me" button (`.text-me`) that shows on phones only and opens a text to (956) 946-1849. If the number changes, update it there and in the Contact links.
+
+## Recently sold and reviews
+
+- `forsale.html#recently-sold` shows past sales as proof, with photos in `assets/sold/`. When a listed PC sells, move its card here: change the status chip to `<span class="listing-status sold">Sold</span>`, swap the price for `<p class="sold-price">Sold for $___</p>`, and remove the Buy now button. Keep 4 to 8 cards, newest first.
+- The homepage `#reviews` section plays a customer's Instagram story video from `assets/reviews/`. Videos are H.264 MP4 with no sound, about 540 px wide, so they load fast on phones.
