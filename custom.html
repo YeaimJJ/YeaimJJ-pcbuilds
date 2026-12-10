@@ -9,7 +9,7 @@
     <meta property="og:title" content="Custom Gaming PC | JJSPCBuilds">
     <meta property="og:image" content="assets/brand/jj-builds-logo.png?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="home.css?v=5">
+    <link rel="stylesheet" href="home.css?v=10">
 </head>
 <body>
     <div class="announce">Free local pickup in San Antonio &nbsp;·&nbsp; $99 insured shipping to the lower 48 &nbsp;·&nbsp; <a href="shop.html#shipping">Details</a></div>
@@ -20,10 +20,10 @@
             <nav aria-label="Main">
                 <ul class="nav-links">
                     <li><a href="index.html">Home</a></li>
+                    <li><a href="forsale.html">For Sale</a></li>
                     <li><a href="shop.html">Shop</a></li>
                     <li><a href="custom.html" class="active" aria-current="page">Custom PC</a></li>
                     <li><a href="contact.html">Contact</a></li>
-                    <li class="cart-item"><button class="cart-link snipcart-checkout" type="button" aria-label="Open shopping cart">Cart (<span class="snipcart-items-count">0</span>)</button></li>
                 </ul>
             </nav>
             <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
@@ -46,10 +46,10 @@
                 <h2>Four steps from idea to PC</h2>
             </div>
             <div class="card-grid steps">
-                <div class="card"><div class="step-num">1</div><h3>Tell me what you want</h3><p>Fill out the short form with your budget, your games, and the look you like.</p></div>
-                <div class="card"><div class="step-num">2</div><h3>Get your quote</h3><p>I send you a full parts list and price within 24 hours. The quote is free.</p></div>
-                <div class="card"><div class="step-num">3</div><h3>Approve and pay for parts</h3><p>Ask for changes until it's right. Once you approve, you pay for the parts and I order them.</p></div>
-                <div class="card"><div class="step-num">4</div><h3>I build and test it</h3><p>Clean cable management and a full stress test. The $100 build fee is due when you get your PC.</p></div>
+                <div class="card"><div class="step-num">01</div><h3>Tell me what you want</h3><p>Fill out the short form with your budget, your games, and the look you like.</p></div>
+                <div class="card"><div class="step-num">02</div><h3>Get your quote</h3><p>I send you a full parts list and price within 24 hours. The quote is free.</p></div>
+                <div class="card"><div class="step-num">03</div><h3>Approve and pay for parts</h3><p>Ask for changes until it's right. Once you approve, you pay for the parts and I order them.</p></div>
+                <div class="card"><div class="step-num">04</div><h3>I build and test it</h3><p>Clean cable management and a full stress test. The $100 build fee is due when you get your PC.</p></div>
             </div>
 
             <h2 class="form-title" id="custom-form">Request your custom build</h2>
@@ -73,7 +73,7 @@
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="use">Main use</label>
+                                <label for="use">Main use <span class="muted">(optional)</span></label>
                                 <select id="use" name="use" data-fs-field>
                                     <option value="">Select one...</option>
                                     <option>Gaming</option>
@@ -84,7 +84,7 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label for="look">Preferred look</label>
+                                <label for="look">Preferred look <span class="muted">(optional)</span></label>
                                 <select id="look" name="look" data-fs-field>
                                     <option value="">Select one...</option>
                                     <option>RGB / Gaming</option>
@@ -105,7 +105,7 @@
                         </div>
                         <span class="fs-error" data-fs-error style="text-align:center;margin-bottom:0.5rem;"></span>
                         <button type="submit" class="btn btn-primary btn-block" data-fs-submit-btn>Send My Build Request</button>
-                        <p class="muted small" style="text-align:center;margin-top:0.8rem;">Free quote. No commitment.</p>
+                        <p class="reply-note">Free quote, no commitment. I reply within 24 hours, usually the same day.</p>
                     </form>
                     <div class="success-box" id="successMessage" data-fs-success>
                         <h3>Request sent!</h3>
@@ -125,11 +125,18 @@
         </div>
     </section>
 
+    <!-- Text me button: shows on phones only. The number is the same one in the Contact links. -->
+    <a class="text-me" href="sms:+19569461849" aria-label="Text JJ at (956) 946-1849">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Text me
+    </a>
+
     <footer>
         <div class="wrap">
             <img class="brand-logo" src="assets/brand/jj-builds-logo.png?v=3" alt="JJ Builds">
             <nav aria-label="Footer">
                 <a href="index.html">Home</a>
+                <a href="forsale.html">For Sale</a>
                 <a href="shop.html">Shop</a>
                 <a href="custom.html">Custom PC</a>
                 <a href="index.html#sell">Sell Your PC</a>
@@ -140,10 +147,7 @@
             <p>Custom PCs built with passion • San Antonio, TX • Est. 2024</p>
         </div>
     </footer>
-
-    <div hidden id="snipcart"></div>
-    <script src="site.js?v=5"></script>
-    <script src="snipcart.js?v=5"></script>
+    <script src="site.js?v=10"></script>
     <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>

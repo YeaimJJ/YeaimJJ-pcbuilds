@@ -1,4 +1,17 @@
-// JJSPCBuilds shared scripts for every page: build links, budget slider, forms, nav.
+// JJSPCBuilds shared scripts for every page: analytics, build links, budget slider, forms, nav.
+// Buying is done through Stripe Payment Links (plain links on forsale.html), so there is no cart script.
+
+// ---- Visitor analytics (Cloudflare Web Analytics, free, no cookies) ----
+// Paste the token from Cloudflare (Web Analytics > your site > JS snippet, the "token" value).
+// Left empty, nothing loads and nothing is tracked.
+const CF_ANALYTICS_TOKEN = '';
+if (CF_ANALYTICS_TOKEN) {
+    const beacon = document.createElement('script');
+    beacon.defer = true;
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_ANALYTICS_TOKEN }));
+    document.head.appendChild(beacon);
+}
 
 const params = new URLSearchParams(window.location.search);
 
@@ -37,11 +50,6 @@ showBudget();
 const topic = document.getElementById('topic');
 if (topic && params.get('topic') && [...topic.options].some(o => o.value === params.get('topic'))) {
     topic.value = params.get('topic');
-}
-
-// ---- Hide the cart button when nothing on the page can be added to a cart ----
-if (!document.querySelector('.snipcart-add-item')) {
-    document.querySelectorAll('.cart-item').forEach(item => { item.hidden = true; });
 }
 
 // ---- Formspree (@formspree/ajax loaded from CDN on each page) ----

@@ -4,71 +4,78 @@ Static site for JJSPCBuilds (jjspcbuilds.com). It works on any static host. Ther
 
 ## Pages
 
-The site has four pages. They all share `home.css`, `site.js`, and the same nav, announcement bar, and footer.
+The site has five pages. They all share `home.css`, `site.js`, and the same nav, announcement bar, and footer.
 
 | Page | File | What's on it |
 |---|---|---|
 | Home | `index.html` | Hero, the three paths (buy, custom, sell), gallery, sell-your-PC form, repairs, stats |
 | Shop | `shop.html` | The three budget builds, the "notify me" signup, shipping, pickup, and warranty |
 | Custom PC | `custom.html` | How it works, the custom build request form, FAQ |
+| For Sale | `forsale.html` | Finished PCs with Stripe "Buy now" links, how buying works, and a notify form when nothing is listed |
 | Contact | `contact.html` | Message form and direct contact links |
 
 Things to keep the same everywhere:
 
-- **Nav, announcement bar, and footer** are copied into each page. If you change one, change all four. The only difference between pages is which nav link has `class="active"`.
+- **Nav, announcement bar, and footer** are copied into each page. If you change one, change all five. The only difference between pages is which nav link has `class="active"`.
 - **Build names and prices** are on the cards in `shop.html` and in the `builds` list at the top of `site.js`. Keep both the same. The shop buttons link to `custom.html?build=starter` (or `sweet-spot`, `1440p`), which fills in the form.
 - **Shipping price and warranty** show up in the announcement bar (every page), the hero badges (`index.html`), the shipping section (`shop.html`), and the FAQ (`custom.html`).
-- **Cache:** the pages load `home.css?v=5` and `site.js?v=5`. Bump that number on every page when you change the CSS or JS, so visitors get the new version right away.
+- **Cache:** the pages load `home.css?v=10` and `site.js?v=10`. Bump that number on every page when you change the CSS or JS, so visitors get the new version right away.
 
 Old links (`Builds.html`, `Pricing.html`, `Services.html`) redirect to the new pages, and `404.html` sends any other dead link to the homepage. All forms go to Formspree.
 
-## Adding an in-stock PC
+## Listing a PC for sale
 
-When you have a finished PC to sell, paste this into `shop.html`, where the comment says "In-stock PCs go here". Fill in the name, price, and specs. Give each PC its own `data-item-id`, and keep `data-item-price` the same as the price shown. Copy the `<article>` for each extra PC and delete it when it sells. `data-item-max-quantity="1"` stops two people from buying the same PC. The Cart button in the nav shows up by itself when the page has an "Add to cart" button.
+Finished PCs go on `forsale.html`. Each PC's "Buy now" button is a Stripe Payment Link: the buyer taps it, pays on Stripe's checkout, and picks free local pickup or $99 insured shipping. There is no cart and no monthly fee; Stripe takes its normal card fee on each sale. When the page has no listings it shows a "Nothing for sale right now" message with a notify form, which hides itself as soon as a listing is added.
+
+### 1. Make the Stripe Payment Link (one per PC)
+
+In the Stripe dashboard, go to Payment Links and create a new link:
+- **Product:** the PC's name (for example "Ryzen 7 3700X + RTX 3070 Gaming PC"), its price, and a photo.
+- **Limit the number of payments:** 1. The link turns itself off after the first payment, so two people can't buy the same PC.
+- **Collect customers' addresses:** shipping addresses, United States only.
+- **Shipping rates:** "Local pickup – San Antonio" at $0, and "Insured shipping" at $99.
+- **Require customers to provide a phone number:** on, so you can text pickup buyers.
+- **After payment:** custom message, for example "Thanks! If you picked local pickup, I'll text you today to set a time. If you picked shipping, I'll send tracking when it ships."
+
+Copy the link (it starts with `https://buy.stripe.com/`).
+
+### 2. Add the listing
+
+Paste this inside `<div class="listing-grid">` in `forsale.html`, with the PC's details, a real photo in `assets/forsale/`, and the Payment Link in the button. Delete the whole `<article>` when the PC sells.
 
 ```html
-            <div class="section-head" id="in-stock">
-                <div class="kicker">In stock</div>
-                <h2>Ready-to-go PCs</h2>
-                <p>Built, tested, and ready for pickup or shipping. When one sells, it's gone.</p>
-            </div>
-            <div class="product-grid">
-                <article class="product" id="instock-CHANGE-ME">
-                    <div class="product-art" aria-hidden="true">🖥️<span class="tag stock">In stock</span></div>
-                    <div class="product-body">
-                        <h3>CPU NAME + GPU NAME</h3>
-                        <div class="price">$000</div>
-                        <ul class="specs">
-                            <li><span>CPU</span>...</li>
-                            <li><span>GPU</span>...</li>
-                            <li><span>RAM</span>...</li>
-                            <li><span>Storage</span>...</li>
-                            <li><span>PSU</span>...</li>
-                            <li><span>Case</span>...</li>
-                            <li><span>OS</span>...</li>
-                        </ul>
-                        <button class="btn btn-primary btn-block snipcart-add-item"
-                            data-item-id="instock-CHANGE-ME"
-                            data-item-price="000"
-                            data-item-url="/"
-                            data-item-description="In-stock gaming PC with ..."
-                            data-item-image="assets/images/pc-build-placeholder.svg"
-                            data-item-name="CPU NAME + GPU NAME"
-                            data-item-max-quantity="1">Add to cart</button>
-                    </div>
-                </article>
-            </div>
+<article class="listing" id="pc-CHANGE-ME">
+    <div class="listing-photo"><img src="assets/forsale/CHANGE-ME.jpg" alt="CPU NAME and GPU NAME gaming PC" loading="lazy"></div>
+    <div class="listing-body">
+        <span class="listing-status">Ready now</span>
+        <h3>CPU NAME + GPU NAME</h3>
+        <div class="price">$000</div>
+        <p class="condition">Tested and stress tested. Used and new parts, Windows 11 installed.</p>
+        <ul class="specs">
+            <li><span>CPU</span>...</li>
+            <li><span>GPU</span>...</li>
+            <li><span>RAM</span>...</li>
+            <li><span>Storage</span>...</li>
+            <li><span>PSU</span>...</li>
+            <li><span>Case</span>...</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="https://buy.stripe.com/CHANGE-ME">Buy now</a>
+        <p class="ship-note">Free pickup in San Antonio or $99 insured shipping</p>
+    </div>
+</article>
 ```
 
-## Enable Snipcart checkout
+The price on the page and the price in Stripe must match, since the buyer sees both.
 
-1. Create a Snipcart account and add the production domain in the Snipcart dashboard.
-2. Copy the **public API key** from the dashboard.
-3. The production public API key is configured in `snipcart.js` and the page containers. It is intentionally client-side; never add a private key, webhook secret, or payment credential to this repository.
-4. Deploy the site over HTTPS and open the storefront once so Snipcart can validate the domain.
-5. In the Snipcart dashboard, configure payment providers, taxes, shipping/pickup rules, order emails, and inventory before accepting orders. Adding the loader and buttons alone does not enable checkout.
-6. Add `jjspcbuilds.com` as the production domain in Snipcart's dashboard/domain settings before accepting live orders. The site uses the official Snipcart v3.7.1 settings bootstrap; if the cart remains on “Getting your cart ready,” verify that the dashboard key is the public key for this site and that the domain is enabled.
+## Analytics
 
-## Shipping in Snipcart
+`site.js` loads Cloudflare Web Analytics (free, no cookies) when `CF_ANALYTICS_TOKEN` at the top of the file has a value. Get the token from Cloudflare: Web Analytics, add jjspcbuilds.com, and copy the `token` value from the JS snippet. Form submissions are counted in the Formspree dashboard.
 
-The site advertises free local pickup in San Antonio and $99 flat insured shipping to the lower 48. For cart orders, both must also exist in the Snipcart dashboard under Store configurations → Shipping → Custom shipping methods, or checkout will not show them. Snipcart needs a business address saved before shipping can be turned on.
+## Text me button
+
+Every page has a "Text me" button (`.text-me`) that shows on phones only and opens a text to (956) 946-1849. If the number changes, update it there and in the Contact links.
+
+## Recently sold and reviews
+
+- `forsale.html#recently-sold` shows past sales as proof, with photos in `assets/sold/`. When a listed PC sells, move its card here: change the status chip to `<span class="listing-status sold">Sold</span>`, swap the price for `<p class="sold-price">Sold for $___</p>`, and remove the Buy now button. Keep 4 to 8 cards, newest first.
+- The homepage `#reviews` section plays a customer's Instagram story video from `assets/reviews/`. Videos are H.264 MP4 with no sound, about 540 px wide, so they load fast on phones.
