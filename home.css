@@ -311,6 +311,22 @@ form:has(+ [data-fs-success][data-fs-active]) { display: none; }
 .empty-title { font-size: 1.5rem; }
 #in-stock .empty-state { margin-top: 0; }
 
+/* Why buy from me (shop) */
+.why-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 3rem; align-items: start; }
+.why-grid .card a { color: var(--accent); }
+.why-intro { color: var(--muted); font-size: 1.1rem; margin: 0.8rem 0 1.4rem; }
+.why-list { display: grid; gap: 0.9rem; }
+.why-list > div { color: var(--body); font-size: 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
+.why-list > div:last-child { border-bottom: none; }
+.why-list strong { color: var(--ink); }
+
+/* Warranty page */
+.policy .card-grid { margin-bottom: 3rem; }
+.policy-steps h2 { margin-bottom: 1.5rem; }
+.policy-steps .steps { grid-template-columns: repeat(3, 1fr); margin-bottom: 1.5rem; }
+.policy a { color: var(--accent); }
+.card ul.x-list li::before { content: "✕"; color: #c4271e; }
+
 /* Responsive */
 @media (max-width: 900px) {
     .hero-grid, .split, .custom-split, .notify { grid-template-columns: 1fr; }
@@ -331,6 +347,8 @@ form:has(+ [data-fs-success][data-fs-active]) { display: none; }
     .text-me { display: inline-flex; }
     .empty-state { grid-template-columns: 1fr; padding: 2rem; }
     .review-block { grid-template-columns: 1fr; gap: 2rem; }
+    .why-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .policy-steps .steps { grid-template-columns: 1fr; }
     #recently-sold .listing-grid { grid-template-columns: 1fr 1fr; }
     .story-stats { grid-template-columns: repeat(3, 1fr); }
     .review-video { max-width: 280px; margin: 0 auto; }
