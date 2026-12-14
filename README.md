@@ -48,10 +48,10 @@ Paste this inside the first `<div class="listing-grid">` (under "Drops") in `sho
 
 ```html
 <article class="listing" id="pc-CHANGE-ME">
-    <div class="listing-photo"><img src="assets/forsale/CHANGE-ME.jpg" alt="CPU NAME and GPU NAME gaming PC" loading="lazy"></div>
+    <a class="listing-photo" href="#pc-CHANGE-ME" data-view aria-label="View photos and details"><img src="assets/forsale/CHANGE-ME.jpg" data-full="assets/forsale/CHANGE-ME-full.jpg" alt="CPU NAME and GPU NAME gaming PC" loading="lazy"><span class="view-chip">View</span></a>
     <div class="listing-body">
         <span class="listing-status">Ready now</span>
-        <h3>CPU NAME + GPU NAME</h3>
+        <h3><a href="#pc-CHANGE-ME" data-view>CPU NAME + GPU NAME</a></h3>
         <div class="price">$000</div>
         <p class="condition">Tested and stress tested. Used and new parts, Windows 11 installed.</p>
         <ul class="specs">
@@ -69,6 +69,8 @@ Paste this inside the first `<div class="listing-grid">` (under "Drops") in `sho
 ```
 
 The price on the page and the price in Stripe must match, since the buyer sees both.
+
+Tapping a listing's photo or name opens a bigger view of that PC (the pop-up at the bottom of `shop.html`, run by `site.js`). It copies the card's details, so there's nothing else to edit. Use the same ID in `id="pc-..."` and both `href="#pc-..."` links. `data-full` points to a bigger, uncropped photo for the pop-up (about 1400 px tall); leave it out and the card photo is used. To share one PC on Instagram or Marketplace, link to `https://jjspcbuilds.com/shop.html#pc-ID` and it opens straight to that PC.
 
 ## Analytics
 

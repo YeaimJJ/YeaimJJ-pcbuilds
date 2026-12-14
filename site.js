@@ -82,3 +82,76 @@ if (menuBtn && navLinks) {
         }
     });
 }
+
+// Listing view: tapping a drop's photo or name opens a bigger view of that PC.
+// It copies the card's own details, so adding or removing a listing needs no extra code.
+// shop.html#pc-ID opens straight to that PC, which makes a good link for Instagram or Marketplace.
+(function () {
+    const dlg = document.getElementById('pcView');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    const photo = dlg.querySelector('.pc-view-photo img');
+    const body = dlg.querySelector('.pc-view-body');
+    let openedByClick = false;
+
+    function cardFor(hash) {
+        if (!/^#pc-[\w-]+$/.test(hash || '')) return null;
+        const card = document.getElementById(hash.slice(1));
+        return card && card.matches('.listing:not(.sold)') ? card : null;
+    }
+
+    function fill(card) {
+        const img = card.querySelector('.listing-photo img');
+        photo.src = img.dataset.full || img.src;
+        photo.alt = img.alt;
+        const title = card.querySelector('h3').textContent.trim();
+        const pick = sel => { const el = card.querySelector(sel); return el ? el.cloneNode(true) : null; };
+        const h2 = document.createElement('h2'); h2.id = 'pcViewTitle'; h2.textContent = title;
+        const text = document.createElement('a');
+        text.className = 'text-link';
+        text.href = 'sms:+19569461849?&body=' + encodeURIComponent('Hi JJ, is the ' + title + ' still available?');
+        text.textContent = 'Questions? Text me about this PC';
+        body.replaceChildren(...[pick('.listing-status'), h2, pick('.price'), pick('.condition'), pick('.specs'), pick('.btn'), pick('.ship-note'), text].filter(Boolean));
+    }
+
+    function open(card, fromClick) {
+        fill(card);
+        openedByClick = fromClick;
+        if (!dlg.open) { dlg.showModal(); document.body.classList.add('pc-view-open'); }
+        dlg.scrollTop = 0;
+    }
+
+    function close() {
+        if (dlg.open) dlg.close();
+    }
+
+    dlg.addEventListener('close', () => {
+        document.body.classList.remove('pc-view-open');
+        if (cardFor(location.hash)) {
+            if (openedByClick) history.back();
+            else history.replaceState(null, '', location.pathname + location.search);
+        }
+        openedByClick = false;
+    });
+    dlg.addEventListener('click', e => {
+        if (e.target === dlg || e.target.closest('[data-close]')) close();
+    });
+
+    document.addEventListener('click', e => {
+        const link = e.target.closest('[data-view]');
+        if (!link) return;
+        const hash = link.getAttribute('href');
+        const card = cardFor(hash);
+        if (!card) return;
+        e.preventDefault();
+        history.pushState(null, '', hash);
+        open(card, true);
+    });
+
+    // Back button closes the view; a shared link opens it
+    window.addEventListener('popstate', () => {
+        const card = cardFor(location.hash);
+        if (card) open(card, false); else if (dlg.open) { openedByClick = false; dlg.close(); }
+    });
+    const start = cardFor(location.hash);
+    if (start) open(start, false);
+})();
