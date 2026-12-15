@@ -9,7 +9,7 @@
     <meta property="og:title" content="Shop Gaming PCs | JJSPCBuilds">
     <meta property="og:image" content="assets/brand/jj-builds-logo.png?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="home.css?v=14">
+    <link rel="stylesheet" href="home.css?v=15">
 </head>
 <body>
     <div class="announce">Free local pickup in San Antonio &nbsp;·&nbsp; $99 insured shipping to the lower 48 &nbsp;·&nbsp; <a href="shop.html#shipping">Details</a></div>
@@ -47,10 +47,10 @@
                 <!-- LISTINGS GO HERE. Paste one <article class="listing"> per PC, using the template in README.md
                      under "Listing a PC for sale". Delete a PC's <article> when it sells. -->
                 <article class="listing" id="pc-zalman-5500f-3060">
-                    <div class="listing-photo"><img src="assets/forsale/black-zalman-r5-5500f-rtx3060.jpg" alt="Ryzen 5 5500F and PNY RTX 3060 8GB gaming PC in a black Zalman case with RGB fans" loading="lazy"></div>
+                    <a class="listing-photo" href="#pc-zalman-5500f-3060" data-view aria-label="View photos and details"><img src="assets/forsale/black-zalman-r5-5500f-rtx3060.jpg" data-full="assets/forsale/black-zalman-r5-5500f-rtx3060-full.jpg" alt="Ryzen 5 5500F and PNY RTX 3060 8GB gaming PC in a black Zalman case with RGB fans" loading="lazy"><span class="view-chip">View</span></a>
                     <div class="listing-body">
                         <span class="listing-status">Ready now</span>
-                        <h3>Ryzen 5 5500F + RTX 3060 8GB</h3>
+                        <h3><a href="#pc-zalman-5500f-3060" data-view>Ryzen 5 5500F + RTX 3060 8GB</a></h3>
                         <div class="price">$750</div>
                         <p class="condition">Windows 11 installed. Add activation for $50 at checkout.</p>
                         <ul class="specs">
@@ -67,10 +67,10 @@
                     </div>
                 </article>
                 <article class="listing" id="pc-white-3600-3060">
-                    <div class="listing-photo"><img src="assets/forsale/white-r5-3600-rtx3060.jpg" alt="White Ryzen 5 3600 and Zotac RTX 3060 8GB gaming PC with a 240mm liquid cooler in a Darkflash case" loading="lazy"></div>
+                    <a class="listing-photo" href="#pc-white-3600-3060" data-view aria-label="View photos and details"><img src="assets/forsale/white-r5-3600-rtx3060.jpg" data-full="assets/forsale/white-r5-3600-rtx3060-full.jpg" alt="White Ryzen 5 3600 and Zotac RTX 3060 8GB gaming PC with a 240mm liquid cooler in a Darkflash case" loading="lazy"><span class="view-chip">View</span></a>
                     <div class="listing-body">
                         <span class="listing-status">Ready now</span>
-                        <h3>White Ryzen 5 3600 + RTX 3060 8GB</h3>
+                        <h3><a href="#pc-white-3600-3060" data-view>White Ryzen 5 3600 + RTX 3060 8GB</a></h3>
                         <div class="price">$700</div>
                         <p class="condition">Windows 11 installed. Add activation for $50 at checkout.</p>
                         <ul class="specs">
@@ -88,10 +88,10 @@
                     </div>
                 </article>
                 <article class="listing" id="pc-k430-5600-3060-12gb">
-                    <div class="listing-photo"><img src="assets/forsale/darkflash-k430-r5-5600-rtx3060-12gb.jpg" alt="Ryzen 5 5600 and EVGA RTX 3060 12GB gaming PC in a Darkflash K430 case with blue fans" loading="lazy"></div>
+                    <a class="listing-photo" href="#pc-k430-5600-3060-12gb" data-view aria-label="View photos and details"><img src="assets/forsale/darkflash-k430-r5-5600-rtx3060-12gb.jpg" data-full="assets/forsale/darkflash-k430-r5-5600-rtx3060-12gb-full.jpg" alt="Ryzen 5 5600 and EVGA RTX 3060 12GB gaming PC in a Darkflash K430 case with blue fans" loading="lazy"><span class="view-chip">View</span></a>
                     <div class="listing-body">
                         <span class="listing-status">Ready now</span>
-                        <h3>Ryzen 5 5600 + RTX 3060 12GB</h3>
+                        <h3><a href="#pc-k430-5600-3060-12gb" data-view>Ryzen 5 5600 + RTX 3060 12GB</a></h3>
                         <div class="price">$925</div>
                         <p class="condition">Windows 11 installed. Add activation for $50 at checkout.</p>
                         <ul class="specs">
@@ -338,7 +338,17 @@
             <p>Custom PCs built with passion • San Antonio, TX • Est. 2024</p>
         </div>
     </footer>
-    <script src="site.js?v=14"></script>
+    <!-- Listing view: opens when a buyer taps a drop's photo or name. site.js fills it in from that card,
+         so there is nothing extra to edit when you add or remove a PC. Link straight to one PC with shop.html#pc-ID. -->
+    <dialog class="pc-view" id="pcView" aria-labelledby="pcViewTitle">
+        <button class="pc-view-close" type="button" aria-label="Close" data-close>&times;</button>
+        <div class="pc-view-grid">
+            <div class="pc-view-photo"><img src="" alt=""></div>
+            <div class="pc-view-body"></div>
+        </div>
+    </dialog>
+
+    <script src="site.js?v=15"></script>
     <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>
