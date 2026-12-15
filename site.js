@@ -155,3 +155,34 @@ if (menuBtn && navLinks) {
     const start = cardFor(location.hash);
     if (start) open(start, false);
 })();
+
+// Homepage "Ready now" row: copies the drops from shop.html so listings only live in one place.
+(function () {
+    const grid = document.getElementById('homeDropGrid');
+    if (!grid || !window.fetch || !window.DOMParser) return;
+    fetch('shop.html', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.text() : ''))
+        .then(html => {
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const cards = [...doc.querySelectorAll('#in-stock .listing:not(.sold)')];
+            if (!cards.length) return;
+            cards.forEach(card => {
+                const img = card.querySelector('.listing-photo img');
+                const title = card.querySelector('h3').textContent.trim();
+                const price = card.querySelector('.price');
+                const link = 'shop.html#' + card.id;
+                const el = document.createElement('article');
+                el.className = 'product-card';
+                el.innerHTML = '<a class="product-img" href="" tabindex="-1" aria-hidden="true"><img alt="" loading="lazy"><span class="img-chip">Ready now</span></a>' +
+                    '<div class="product-info"><h3></h3><div class="product-price"></div><p class="product-line">Porch pickup in San Antonio</p>' +
+                    '<a class="btn btn-primary btn-block" href="">View this PC</a></div>';
+                el.querySelectorAll('a').forEach(a => { a.href = link; });
+                el.querySelector('img').src = img.getAttribute('src');
+                el.querySelector('h3').textContent = title;
+                el.querySelector('.product-price').textContent = price ? price.textContent.trim() : '';
+                grid.appendChild(el);
+            });
+            document.getElementById('home-drops').hidden = false;
+        })
+        .catch(() => {});
+})();
