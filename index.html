@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JJSPCBuilds | Gaming PCs, Ready to Game</title>
-    <meta name="description" content="Affordable hand-built gaming PCs from San Antonio, TX, from $600, built for your budget. Free pickup in San Antonio or $99 insured shipping. 14-day warranty.">
+    <meta name="description" content="Affordable hand-built gaming PCs from San Antonio, TX, from $600. Buy one ready now with porch pickup, or get one built for your budget. 14-day warranty.">
     <link rel="icon" href="assets/brand/jj-builds-logo.png?v=3">
     <meta property="og:title" content="JJSPCBuilds | Gaming PCs, Ready to Game">
     <meta property="og:image" content="assets/brand/jj-builds-logo.png?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="home.css?v=16">
+    <link rel="stylesheet" href="home.css?v=17">
 </head>
 <body>
-    <div class="announce">Free local pickup in San Antonio &nbsp;·&nbsp; $99 insured shipping to the lower 48 &nbsp;·&nbsp; <a href="shop.html#shipping">Details</a></div>
+    <div class="announce">Porch pickup in San Antonio, by appointment &nbsp;·&nbsp; Custom builds ship for $99 &nbsp;·&nbsp; <a href="shop.html#shipping">Details</a></div>
 
     <header class="site-header">
         <div class="wrap header-inner">
@@ -36,7 +36,7 @@
                 <div>
                     <div class="kicker">Hand-built in San Antonio, TX</div>
                     <h1>Gaming PCs, <span class="grad">ready to game.</span></h1>
-                    <p class="lead">Tested gaming PCs from $600, built for your budget. Free pickup in San Antonio, or $99 insured shipping.</p>
+                    <p class="lead">Tested gaming PCs from $600. Buy one that's ready now and grab it from my porch in San Antonio, or get one built for your budget.</p>
                     <div class="hero-actions">
                         <a href="shop.html" class="btn btn-primary">Shop PCs</a>
                         <a href="contact.html" class="btn btn-ghost">Contact Me</a>
@@ -46,19 +46,32 @@
             </div>
             <div class="badges">
                 <div class="badge"><strong>14-Day Warranty</strong><span>Arrival damage or a failed part</span></div>
-                <div class="badge"><strong>Free Local Pickup</strong><span>San Antonio, TX</span></div>
-                <div class="badge"><strong>$99 Insured Shipping</strong><span>Lower 48 states</span></div>
+                <div class="badge"><strong>Porch Pickup</strong><span>San Antonio, by appointment</span></div>
+                <div class="badge"><strong>Custom Builds Ship</strong><span>$99 insured, lower 48</span></div>
                 <div class="badge"><strong>300K+ Views</strong><span>On Instagram @jjs.pcbuilds</span></div>
             </div>
         </div>
     </section>
 
-    <!-- Products: ready-now PCs go first when there are any, then the build-to-order tiers -->
+    <!-- Drops: site.js copies the ready PCs from shop.html into this section, so you only ever edit shop.html.
+         It stays hidden when nothing is for sale. -->
+    <section class="section" id="home-drops" hidden>
+        <div class="wrap">
+            <div class="section-row">
+                <h2>Ready now</h2>
+                <a class="row-link" href="shop.html#in-stock">See all drops →</a>
+            </div>
+            <p class="row-sub">Pay online, then grab it from my porch in San Antonio. I'll text you to set a time.</p>
+            <div class="product-grid tiers" id="homeDropGrid"></div>
+        </div>
+    </section>
+
+    <!-- Build to order: the three budget tiers -->
     <section class="section" id="products">
         <div class="wrap">
             <div class="section-row">
-                <h2>Shop PCs</h2>
-                <a class="row-link" href="shop.html">View all →</a>
+                <h2>Build to order</h2>
+                <a class="row-link" href="shop.html#builds">View all →</a>
             </div>
             <div class="product-grid tiers">
                 <article class="product-card">
@@ -144,7 +157,7 @@
             <p>Custom PCs built with passion • San Antonio, TX • Est. 2024</p>
         </div>
     </footer>
-    <script src="site.js?v=15"></script>
+    <script src="site.js?v=17"></script>
     <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>

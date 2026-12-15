@@ -22,23 +22,23 @@ Things to keep the same everywhere:
 - **Nav, announcement bar, and footer** are copied into each page. If you change one, change all six. The only difference between pages is which nav link is marked active.
 - **Build names and prices** are on the product cards in `index.html` and `shop.html`, and in the `builds` list in `site.js`. Keep all three the same. The shop buttons link to `custom.html?build=starter` (or `sweet-spot`, `1440p`), which fills in the form.
 - **Shipping price and warranty** show up on `warranty.html`, in the announcement bar (every page), the hero badges (`index.html`), the shipping section (`shop.html`), and the FAQ (`custom.html`).
-- **Cache:** the pages load `home.css?v=14` and `site.js?v=14`. Bump that number on every page when you change the CSS or JS, so visitors get the new version right away.
+- **Cache:** the pages load `home.css?v=17` and `site.js?v=17`. Bump that number on every page when you change the CSS or JS, so visitors get the new version right away.
 
 Old links (`forsale.html`, `Builds.html`, `Pricing.html`, `Services.html`) redirect to the new pages, and `404.html` sends any other dead link to the homepage. All forms go to Formspree.
 
 ## Listing a PC for sale
 
-Finished PCs go in the "Drops" section of `shop.html`. Each PC's "Buy now" button is a Stripe Payment Link: the buyer taps it, pays on Stripe's checkout, and picks free local pickup or $99 insured shipping. There is no cart and no monthly fee; Stripe takes its normal card fee on each sale. When the page has no listings it shows a "Nothing for sale right now" message with a notify form, which hides itself as soon as a listing is added.
+Finished PCs go in the "Drops" section of `shop.html`. Each PC's "Buy now" button is a Stripe Payment Link: the buyer taps it and pays on Stripe's checkout. Ready PCs are porch pickup only, by appointment: you text the buyer your address and a pickup time within 24 hours. The homepage "Ready now" row copies these listings automatically. There is no cart and no monthly fee; Stripe takes its normal card fee on each sale. When the page has no listings it shows a "Nothing for sale right now" message with a notify form, which hides itself as soon as a listing is added.
 
 ### 1. Make the Stripe Payment Link (one per PC)
 
 In the Stripe dashboard, go to Payment Links and create a new link:
 - **Product:** the PC's name (for example "Ryzen 7 3700X + RTX 3070 Gaming PC"), its price, and a photo.
 - **Limit the number of payments:** 1. The link turns itself off after the first payment, so two people can't buy the same PC.
-- **Collect customers' addresses:** shipping addresses, United States only.
-- **Shipping rates:** "Local pickup – San Antonio" at $0, and "Insured shipping" at $99.
+- **Optional item:** "Windows 11 Activation (add-on)", $50, so buyers can add activation at checkout.
+- **No shipping:** ready PCs are porch pickup only.
 - **Require customers to provide a phone number:** on, so you can text pickup buyers.
-- **After payment:** custom message, for example "Thanks! If you picked local pickup, I'll text you today to set a time. If you picked shipping, I'll send tracking when it ships."
+- **After payment:** custom message: "Thanks for your order! Your PC is reserved. I'll text you within 24 hours with my address and a pickup time. Please wait for my text before coming by. - JJ"
 
 Copy the link (it starts with `https://buy.stripe.com/`).
 
